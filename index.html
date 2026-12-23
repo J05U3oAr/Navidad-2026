@@ -1,33 +1,52 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071738">
+<meta name="theme-color" content="#f3f1e9">
 <title>Nuestra Navidad · 2026</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main id="game" hidden>
-  <div id="world"></div>
-  <button id="home" aria-label="Volver al inicio" class="round">←</button>
-  <div id="score"></div>
-  <nav aria-label="Lugares del pueblo"></nav>
-  <p id="hint">Toca un lugar o camina con las flechas</p>
+<header>
+  <a class="brand" href="#arbol"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M16 1 6 15h4L3 23h5L0 32h14v4h4v-4h14l-8-9h5l-7-8h4z"/></svg>Nuestra Navidad</a>
+  <nav><a href="#arbol">El árbol</a><a href="#momentos">Momentos mágicos</a><a href="#carta">Mi carta</a></nav>
+  <button id="music" aria-label="Música" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path id="slash" d="M3 3l18 18"/></svg>
+  </button>
+</header>
+<main>
+  <section id="arbol">
+    <div class="intro">
+      <small>✦ &nbsp; Diciembre de 2026</small>
+      <h1>Feliz Navidad,<br><em>mi amor.</em></h1>
+      <p>Te dejé tres regalos bajo el árbol. Cada uno guarda algo que quiero decirte.</p>
+      <button id="open" class="primary"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 5-3 12 8c7-11 11 0 0 0Z"/></svg><span>Abrir un regalo</span></button>
+    </div>
+    <div class="tree">
+      <img src="./arbol.png" alt="Árbol de Navidad con una estrella dorada y tres regalos">
+      <button aria-label="Abrir regalo rojo"></button>
+      <button aria-label="Abrir regalo blanco"></button>
+      <button aria-label="Abrir regalo verde"></button>
+    </div>
+    <a class="next" href="#momentos">↓ &nbsp; Momentos mágicos</a>
+  </section>
+  <section id="momentos">
+    <small>✦ &nbsp; Tú y yo &nbsp; ✦</small>
+    <h2>Momentos <em>mágicos</em></h2>
+    <div class="album"></div>
+  </section>
+  <section id="carta">
+    <small>✦ &nbsp; Para ti &nbsp; ✦</small>
+    <h2>Una carta de Navidad</h2>
+    <p>Mi amor,</p>
+    <p>Si pudiera guardar un pedacito de esta Navidad, elegiría ese ratito en el que ya se apagaron las luces, nos quedamos platicando y ninguno de los dos se quiere despedir.</p>
+    <p>Ojalá el año que viene nos regale muchas noches así. Y que cuando seamos viejitos todavía busquemos cualquier excusa para quedarnos cinco minutos más.</p>
+    <em>Te amo.</em>
+    <a href="#arbol">↑ &nbsp; Volver al árbol</a>
+  </section>
 </main>
-<section id="cover">
-  <header>
-    <div class="date">✦ &nbsp; DICIEMBRE 2026 &nbsp; ✦</div>
-    <h1>Nuestra Navidad</h1>
-    <div class="dedication">Un pequeño mundo hecho para ti</div>
-  </header>
-  <button id="start" class="primary">Entrar al pueblo <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-</section>
-<canvas id="snow" aria-hidden="true"></canvas>
-<button id="music" class="round" aria-label="Música" aria-pressed="false">
-<svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path id="slash" d="M3 3l18 18"/></svg>
-</button>
-<dialog><button id="close" aria-label="Cerrar">×</button><div id="content"></div></dialog>
+<dialog aria-labelledby="title"><button id="close" aria-label="Cerrar">×</button><div id="photo" hidden></div><small id="label"></small><h2 id="title"></h2><p id="text"></p><button class="primary" id="done">Cerrar</button></dialog>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
