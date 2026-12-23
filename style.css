@@ -28,3 +28,22 @@ header{top:11%}h1{font-size:16vw;margin:4vh 0 2vh}
 .round{top:12px;right:12px;width:39px;height:39px}
 #start{bottom:4%}}
 @media(max-height:540px){#start{padding:.4em 1.4em;bottom:1%}.date{font-size:9px}.dedication{font-size:15px}}
+
+#home{left:18px;font:26px Georgia}
+#score,#hint,nav button{position:absolute;left:50%;translate:-50%;border-radius:40px;background:#081937e8;border:1px solid #ffda92ab;white-space:nowrap;box-shadow:0 5px 15px #14213e44}
+#score{top:3%;padding:8px 22px;color:#ffd88e}
+#score:has(button){padding:0;border:0;font-size:18px}
+#hint{bottom:4%;margin:0;font-size:clamp(16px,2vw,21px);padding:10px 18px}
+nav button{translate:-50% -50%;padding:9px 16px;font-size:clamp(16px,2vw,23px)}
+.flat{background:linear-gradient(#07163866,#07163866),url(./pueblo.png) center/cover}
+dialog{width:min(92%,480px);background:#fff3da;color:#482133;border:6px double #bc884b;border-radius:22px;padding:42px 30px 32px;font-size:clamp(19px,3vh,24px)}
+dialog::backdrop{background:#04122fb8;backdrop-filter:blur(5px)}
+dialog p{white-space:pre-line;line-height:1.35}
+h2{font:400 clamp(36px,6vh,52px)/1.1 'Great Vibes',cursive;margin:20px 0;color:#941f30}
+#close{position:absolute;right:12px;top:6px;font-size:32px}
+.mark{color:#b7293b;letter-spacing:6px}
+.fire{margin:auto;width:110px;height:78px;border:13px solid #923e2c;border-bottom:6px solid #562521;background:radial-gradient(at bottom,#ff9e2b,#381624 72%);box-shadow:0 -7px #582126,0 4px #582126;display:grid;place-items:end center}
+.fire i{background:#ffed87;width:25px;height:33px;border-radius:90% 0 65% 50%;rotate:-35deg;box-shadow:0 0 0 5px #ff7821,0 0 20px 7px #ff8c29;animation:flame .62s ease-in-out infinite alternate}
+@keyframes flame{to{scale:.85 1.15;rotate:-23deg}}
+@media(max-width:600px){nav button{font-size:15px;padding:10px 7px}#score{top:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
