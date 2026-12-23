@@ -110,7 +110,7 @@ addEventListener('blur',()=>keys.clear())
 addEventListener('resize',()=>{ if(!game.hidden) world?.resize() })
 function tick(t){
   frame=requestAnimationFrame(tick)
-  const dt=Math.min((t-last)/1000,.05)
+  const dt=Math.min((t-last)/1000, target == null ? 0.1 : 0.55)
   last=t
   if(modal.open) return
   let dx=0,dz=0

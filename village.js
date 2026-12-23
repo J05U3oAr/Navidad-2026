@@ -3,7 +3,7 @@ import * as T from 'three'
 export function village(host, reduced) {
   const scene = new T.Scene()
   const camera = new T.OrthographicCamera(-10,10,7,-7,.1,100)
-  const renderer = new T.WebGLRenderer({antialias:true})
+  const renderer = new T.WebGLRenderer({antialias:false})
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
   host.append(renderer.domElement)
   scene.background = new T.Color(0x203462)
@@ -19,7 +19,7 @@ export function village(host, reduced) {
   function shape(parent,geo,color,x,y,z,w,h,d,lit=false) {
     const key = color+'-'+lit
     if (!materials.has(key)) materials.set(key,lit ?
-      new T.MeshBasicMaterial({color}) : new T.MeshStandardMaterial({color}))
+      new T.MeshBasicMaterial({color}) : new T.MeshLambertMaterial({color}))
     const m = new T.Mesh(geo,materials.get(key))
     m.position.set(x,y,z)
     m.scale.set(w,h,d)
@@ -136,7 +136,9 @@ export function village(host, reduced) {
     return p
   }
   const pair=[person(true),person(false)]
+  let dirty=true
   function resize(){
+    dirty=true
     const aspect=host.clientWidth/host.clientHeight
     const half=Math.max(6.6,8.8/aspect)
     Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half})
@@ -146,6 +148,8 @@ export function village(host, reduced) {
   resize()
   const point = new T.Vector3()
   return {resize, draw(x,z,angle,moving,t,zoom){
+    if(!dirty && !moving && zoom===1 && camera.zoom===1) return
+    dirty=moving
     camera.position.set(0,17,24)
     camera.lookAt(0,1,1.3)
     camera.zoom=zoom

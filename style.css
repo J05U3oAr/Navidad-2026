@@ -24,9 +24,10 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke
 @media(max-width:650px) and (orientation:portrait){
 #cover{background-size:auto 84%;background-position:center bottom}
 #cover:before{content:'';position:absolute;inset:0;background:linear-gradient(#05123a 16%,transparent 33%,transparent 87%,#071738aa)}
-header{top:11%}h1{font-size:16vw;margin:4vh 0 2vh}
+header{top:11%}h1{font-size:14vw;margin:4vh 0 2vh}
+.dedication{font-size:min(5.6vw,24px)}
 .round{top:12px;right:12px;width:39px;height:39px}
-#start{bottom:4%}}
+#start{bottom:2.5%}}
 @media(max-height:540px){#start{padding:.4em 1.4em;bottom:1%}.date{font-size:9px}.dedication{font-size:15px}}
 
 #home{left:18px;font:26px Georgia}
