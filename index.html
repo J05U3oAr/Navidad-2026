@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071738">
+<title>Nuestra Navidad · 2026</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" hidden>
+  <div id="world"></div>
+  <button id="home" aria-label="Volver al inicio" class="round">←</button>
+  <div id="score"></div>
+  <nav aria-label="Lugares del pueblo"></nav>
+  <p id="hint">Toca un lugar o camina con las flechas</p>
+</main>
+<section id="cover">
+  <header>
+    <div class="date">✦ &nbsp; DICIEMBRE 2026 &nbsp; ✦</div>
+    <h1>Nuestra Navidad</h1>
+    <div class="dedication">Un pequeño mundo hecho para ti</div>
+  </header>
+  <button id="start" class="primary">Entrar al pueblo <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</section>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="music" class="round" aria-label="Música" aria-pressed="false">
+<svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path id="slash" d="M3 3l18 18"/></svg>
+</button>
+<dialog><button id="close" aria-label="Cerrar">×</button><div id="content"></div></dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
