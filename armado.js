@@ -3,19 +3,30 @@ import { createTree } from './arbol.js'
 
 export function mountTree(host,showIllustration){
   const renderer = new WebGLRenderer({alpha:true,antialias:true})
-  const {scene,camera,pieces}=createTree()
+  const {scene,camera,pieces,gifts}=createTree()
+  const giftButtons=[...host.querySelectorAll('button')]
   const canvas=renderer.domElement
   canvas.setAttribute('aria-hidden','true')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const duration=460, stagger=345, bounce=200
-  const total=(pieces.length-1)*stagger+duration+bounce
+  const giftStagger=250
+  const giftsStart=(pieces.length-1)*stagger+duration+bounce
+  const total=giftsStart+(gifts.length-1)*giftStagger+duration+bounce
+  const drops=[
+    ...pieces.map(({object,y},i)=>({object,y,start:i*stagger,turn:i%2?1:-1})),
+    ...gifts.map((object,i)=>({
+      object,y:object.position.y,start:giftsStart+i*giftStagger,
+      turn:i%2?1:-1,button:giftButtons[i]
+    }))
+  ].map(drop=>({...drop,rotation:drop.object.rotation.y}))
   let frame, previous, elapsed=0, visible=false
   const render=()=>renderer.render(scene,camera)
   function draw(){
-    pieces.forEach(({object,y},index)=>{
-      const age=elapsed-index*stagger
+    for(const {object,y,start,rotation,turn,button} of drops){
+      const age=elapsed-start
+      button?.classList.toggle('landed',age>=duration)
       object.visible=age>=0
-      if(!object.visible) return
+      if(!object.visible) continue
       const t=Math.min(age/duration,1)
       const rebound=Math.min(1,Math.max(0,(age-duration)/bounce))
       // Accelerate under gravity, then settle after one small bounce.
@@ -23,8 +34,8 @@ export function mountTree(host,showIllustration){
       const entrance=Math.min(1,t/.38)
       object.scale.setScalar(entrance*entrance*(3-2*entrance))
       object.position.y=y+lift
-      object.rotation.y=(index%2?1:-1)*.68*(1-t)
-    })
+      object.rotation.y=rotation+turn*.68*(1-t)
+    }
     render()
   }
   function tick(now){

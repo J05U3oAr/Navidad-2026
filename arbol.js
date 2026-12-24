@@ -33,6 +33,7 @@ function gift(scene,x,width,height,color,ribbon){
     loop.rotation.z = side*.37
   }
   block(.2,.18,.24,height+.16,ribbon)
+  return box
 }
 
 function tier(i){
@@ -97,14 +98,16 @@ export function createTree(){
     light.position.set(x,y,z)
     scene.add(light)
   }
-  gift(scene,-1.83,1.76,1.06,berry,gold)
-  gift(scene,0,1.57,.87,ivory,berry)
-  gift(scene,1.83,1.76,1.06,pine,gold)
+  const gifts=[
+    gift(scene,-1.83,1.76,1.06,berry,gold),
+    gift(scene,0,1.57,.87,ivory,berry),
+    gift(scene,1.83,1.76,1.06,pine,gold)
+  ]
   const pieces=Array.from({length:8},(_,i)=>({object:tier(i),y:.61+i*.69}))
   pieces.push({object:star(),y:6.73})
   for(const {object,y} of pieces){
     object.position.y=y
     scene.add(object)
   }
-  return {scene,camera,pieces}
+  return {scene,camera,pieces,gifts}
 }

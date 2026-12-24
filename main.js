@@ -1,5 +1,6 @@
 ﻿import './musica.js'
 import { regalos, momentos } from './cartas.js'
+import illustration from './arbol.png?url'
 
 const $ = selector => document.querySelector(selector)
 const modal = $('dialog')
@@ -8,7 +9,7 @@ const opened = new Set()
 
 function showIllustration(){
   const image=$('.tree img')
-  image.src=image.dataset.src
+  image.src=illustration
   $('.tree').classList.add('illustrated')
 }
 import('./armado.js')
