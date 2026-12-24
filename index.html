@@ -43,10 +43,20 @@
   <section id="carta">
     <small>✦ &nbsp; Para ti &nbsp; ✦</small>
     <h2>Una carta de Navidad</h2>
-    <p>Mi amor,</p>
-    <p>Si pudiera guardar un pedacito de esta Navidad, elegiría ese ratito en el que ya se apagaron las luces, nos quedamos platicando y ninguno de los dos se quiere despedir.</p>
-    <p>Ojalá el año que viene nos regale muchas noches así. Y que cuando seamos viejitos todavía busquemos cualquier excusa para quedarnos cinco minutos más.</p>
-    <em>Te amo.</em>
+    <button type="button" id="abrir-carta" aria-expanded="false" aria-controls="mensaje-carta">
+      <span class="sobre" aria-hidden="true">
+        <span class="sobre-hoja"></span>
+        <span class="sobre-bolsillo"></span>
+        <span class="sobre-solapa"><span class="sobre-sello">♥</span></span>
+      </span>
+      <span class="sobre-etiqueta">Abrir la carta</span>
+    </button>
+    <article id="mensaje-carta" aria-label="Carta de Navidad" tabindex="-1" hidden>
+      <p>Mi amor,</p>
+      <p>Si pudiera guardar un pedacito de esta Navidad, elegiría ese ratito en el que ya se apagaron las luces, nos quedamos platicando y ninguno de los dos se quiere despedir.</p>
+      <p>Ojalá el año que viene nos regale muchas noches así. Y que cuando seamos viejitos todavía busquemos cualquier excusa para quedarnos cinco minutos más.</p>
+      <em>Te amo.</em>
+    </article>
     <a href="#arbol">↑ &nbsp; Volver al árbol</a>
   </section>
 </main>

@@ -26,6 +26,21 @@ function show([title,text], label){
 }
 $('#close').onclick = $('#done').onclick = () => modal.close()
 
+const openLetter = $('#abrir-carta')
+const letter = $('#mensaje-carta')
+openLetter.onclick = () => {
+  openLetter.disabled = true
+  openLetter.classList.add('abierto')
+  const revealLetter = () => {
+    openLetter.setAttribute('aria-expanded','true')
+    letter.hidden = false
+    letter.focus({preventScroll:true})
+  }
+  const [animation] = $('.sobre-hoja').getAnimations()
+  if(animation) animation.finished.then(revealLetter, revealLetter)
+  else revealLetter()
+}
+
 gifts.forEach((button,i)=>{
   button.onclick = ()=>{
     button.classList.add('opened')
