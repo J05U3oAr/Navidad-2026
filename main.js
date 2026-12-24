@@ -12,7 +12,7 @@ function showIllustration(){
   $('.tree').classList.add('illustrated')
 }
 import('./armado.js')
-  .then(({mountTree})=>mountTree($('.tree'),$('#replay'),showIllustration))
+  .then(({mountTree})=>mountTree($('.tree'),showIllustration))
   .catch(error=>{
     showIllustration()
     console.warn('Se muestra la versión ilustrada del árbol.',error)

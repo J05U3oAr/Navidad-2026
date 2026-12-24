@@ -1,7 +1,7 @@
 import { WebGLRenderer } from 'three'
 import { createTree } from './arbol.js'
 
-export function mountTree(host,control,showIllustration){
+export function mountTree(host,showIllustration){
   const renderer = new WebGLRenderer({alpha:true,antialias:true})
   const {scene,camera,pieces}=createTree()
   const canvas=renderer.domElement
@@ -11,12 +11,6 @@ export function mountTree(host,control,showIllustration){
   const total=(pieces.length-1)*stagger+duration+bounce
   let frame, previous, elapsed=0, visible=false
   const render=()=>renderer.render(scene,camera)
-  function label(){
-    const playing=elapsed<total
-    control.setAttribute('aria-label',playing?'Terminar de armar el árbol':'Volver a armar el árbol')
-    control.title=control.getAttribute('aria-label')
-    control.classList.toggle('playing',playing)
-  }
   function draw(){
     pieces.forEach(({object,y},index)=>{
       const age=elapsed-index*stagger
@@ -38,46 +32,54 @@ export function mountTree(host,control,showIllustration){
     previous=now
     draw()
     if(elapsed<total) frame=requestAnimationFrame(tick)
-    else label()
   }
   function sync(){
     cancelAnimationFrame(frame)
     previous=null
-    if(visible && !document.hidden && elapsed<total) frame=requestAnimationFrame(tick)
-  }
-  function setTime(time){
-    elapsed=time
-    label()
-    draw()
-    sync()
+    if(!visible || document.hidden || reduced.matches){
+      elapsed=reduced.matches ? total : 0
+      draw()
+    }else if(elapsed<total){
+      frame=requestAnimationFrame(tick)
+    }
   }
   function resize(){
     const width=Math.round(host.clientWidth*Math.min(devicePixelRatio,2))
     renderer.setSize(width,Math.round(width*1.25),false)
     render()
   }
-  control.onclick=()=>setTime(elapsed<total?total:0)
-  if(reduced.matches) elapsed=total
   resize()
-  setTime(elapsed)
+  sync()
   host.prepend(canvas)
   host.classList.add('ready')
-  control.hidden=false
-  const observer=new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting
-    sync()
+  // Exclude the sticky header from the visible part of the page.
+  const header=document.querySelector('header')
+  let observer
+  const sizes=new ResizeObserver(entries=>{
+    if(entries.some(entry=>entry.target===host)) resize()
+    if(entries.some(entry=>entry.target===header)){
+      observer?.disconnect()
+      observer=new IntersectionObserver(changes=>{
+        for(const entry of changes){
+          visible=entry.isIntersecting
+          sync()
+        }
+      },{rootMargin:'-'+header.offsetHeight+'px 0px 0px'})
+      observer.observe(host)
+    }
   })
-  observer.observe(host)
-  new ResizeObserver(resize).observe(host)
+  sizes.observe(header)
+  sizes.observe(host)
   document.addEventListener('visibilitychange',sync)
-  reduced.addEventListener('change',()=>{if(reduced.matches) setTime(total)})
+  reduced.addEventListener('change',sync)
   canvas.addEventListener('webglcontextlost',()=>{
     host.classList.remove('ready')
     canvas.remove()
     showIllustration()
-    control.hidden=true
-    visible=false
-    observer.disconnect()
-    sync()
+    cancelAnimationFrame(frame)
+    sizes.disconnect()
+    observer?.disconnect()
+    document.removeEventListener('visibilitychange',sync)
+    reduced.removeEventListener('change',sync)
   })
 }
