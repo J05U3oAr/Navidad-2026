@@ -63,23 +63,14 @@ export function mountTree(host,showIllustration){
   sync()
   host.prepend(canvas)
   host.classList.add('ready')
-  // Exclude the sticky header from the visible part of the page.
-  const header=document.querySelector('header')
-  let observer
-  const sizes=new ResizeObserver(entries=>{
-    if(entries.some(entry=>entry.target===host)) resize()
-    if(entries.some(entry=>entry.target===header)){
-      observer?.disconnect()
-      observer=new IntersectionObserver(changes=>{
-        for(const entry of changes){
-          visible=entry.isIntersecting
-          sync()
-        }
-      },{rootMargin:'-'+header.offsetHeight+'px 0px 0px'})
-      observer.observe(host)
+  const observer=new IntersectionObserver(changes=>{
+    for(const entry of changes){
+      visible=entry.isIntersecting
+      sync()
     }
   })
-  sizes.observe(header)
+  observer.observe(host)
+  const sizes=new ResizeObserver(resize)
   sizes.observe(host)
   document.addEventListener('visibilitychange',sync)
   reduced.addEventListener('change',sync)
@@ -89,7 +80,7 @@ export function mountTree(host,showIllustration){
     showIllustration()
     cancelAnimationFrame(frame)
     sizes.disconnect()
-    observer?.disconnect()
+    observer.disconnect()
     document.removeEventListener('visibilitychange',sync)
     reduced.removeEventListener('change',sync)
   })

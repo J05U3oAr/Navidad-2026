@@ -1,30 +1,24 @@
-﻿@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
 @import '@fontsource/cormorant-garamond/latin-600-italic.css';
 *{box-sizing:border-box}
-:root{--pine:#193c2c;--red:#9b322d;--paper:#f6f4ed;--display:'Cormorant Garamond',Georgia,serif;--bar:82px;scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+:root{--pine:#193c2c;--red:#9b322d;--paper:#f6f4ed;--display:'Cormorant Garamond',Georgia,serif;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--pine);font:16px Arial,sans-serif}
 a,button{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:0;padding:0;transition:transform .25s,background-color .25s}
 button:focus-visible,a:focus-visible{outline:3px solid #d59b49;outline-offset:4px}
 svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-header,nav,.brand,.primary{display:flex;align-items:center}
-header{position:sticky;top:0;z-index:2;justify-content:space-between;height:var(--bar);padding:0 6%;background:#f6f4edf7;border-bottom:1px solid #203a291c}
-.brand{gap:11px;font:italic 600 29px var(--display);letter-spacing:-1px}
-.brand svg{width:23px;height:28px;stroke:none}
-nav{gap:3vw;font-size:14px;margin-left:auto;margin-right:4vw}
-nav a{padding:10px 0;border-bottom:1px solid transparent}
-nav a:hover,nav a[aria-current]{color:var(--red);border-color:currentColor}
 #music,#close{display:grid;place-items:center;border:1px solid #193c2c44;border-radius:50%;width:42px;height:42px}
 #music:hover,#music[aria-pressed=true]{background:#e0e6da}
 [aria-pressed=true] #slash{display:none}
 section{text-align:center;padding:100px 7%}
-#arbol{position:relative;min-height:calc(100svh - var(--bar));display:grid;grid-template-columns:54% 46%;align-items:center;padding:5vh max(9vw, (100vw - 1280px)/2) 9vh;text-align:left;background:radial-gradient(ellipse at 73% 35%,#fffdf4,transparent 43%),linear-gradient(var(--paper),#e3e5da)}
+#arbol{position:relative;min-height:100svh;display:grid;grid-template-columns:54% 46%;align-items:center;padding:5vh max(9vw, (100vw - 1280px)/2) 9vh;text-align:left;background:radial-gradient(ellipse at 73% 35%,#fffdf4,transparent 43%),linear-gradient(var(--paper),#e3e5da)}
 small{font:bold 11px Arial;letter-spacing:.22em;text-transform:uppercase;color:#886731}
 h1,h2{font:600 clamp(64px,7.6vw,122px)/.92 var(--display);letter-spacing:-.055em;margin:28px 0}
+h1{font-size:clamp(45px,5.8vw,100px)}
 em{color:var(--red)}
 p{line-height:1.65;color:#46544a;text-wrap:pretty}
 .intro p{max-width:365px;font-size:clamp(17px,1.32vw,21px);margin-bottom:32px}
-.primary{gap:12px;background:var(--pine);color:white;border-radius:40px;padding:17px 27px;font-size:15px}
+.primary{display:flex;align-items:center;justify-content:center;background:var(--pine);color:white;border-radius:40px;padding:17px 27px;font-size:15px}
 .primary:hover{background:#2c543c;transform:translateY(-2px)}
 .display-tree{position:relative;width:min(100%,max(230px,54svh));justify-self:center}
 .tree{position:relative;aspect-ratio:4/5;isolation:isolate}
@@ -65,14 +59,11 @@ dialog .primary{margin:auto}
 #close{position:absolute;right:12px;top:12px;font-size:26px}
 #photo{max-width:260px;margin:0 auto 24px}
 @media(max-width:760px){
-:root{--bar:100px}
-header{display:grid;grid-template-columns:1fr auto;padding:8px 5% 0}
-.brand{font-size:25px}#music{width:38px;height:38px}
-nav{grid-row:2;grid-column:1/-1;margin:0;justify-content:space-between;font-size:13px}
 #arbol{grid-template-columns:1fr;text-align:center;gap:20px;padding:26px 5% 65px}
-h1{font-size:min(14vw,75px);margin:16px 0}
+h1{font-size:min(11.8vw,75px);margin:16px 0}
 .intro p{font-size:16px;margin:16px auto 20px;max-width:320px}
 .primary{margin:auto;padding:14px 22px}
+#music{margin:auto}
 .display-tree{width:min(74vw,max(220px,35svh))}
 .next{bottom:22px}
 section{padding:70px 6%}
