@@ -20,7 +20,7 @@ function mesh(parent, geometry, surface, x=0, y=0, z=0){
 function gift(scene,x,width,height,color,ribbon){
   const box = new T.Group()
   scene.add(box)
-  box.position.set(x,.39,2)
+  box.position.set(x,.56,3.55)
   box.rotation.y = -x*.09
   const block = (w,h,d,y,m) => mesh(box,new RoundedBoxGeometry(w,h,d,2,.04),m,0,y)
   block(width,height,1.15,height/2,color)

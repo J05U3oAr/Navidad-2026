@@ -6,6 +6,18 @@ const modal = $('dialog')
 const gifts = [...document.querySelectorAll('.tree button')]
 const opened = new Set()
 
+function showIllustration(){
+  const image=$('.tree img')
+  image.src=image.dataset.src
+  $('.tree').classList.add('illustrated')
+}
+import('./armado.js')
+  .then(({mountTree})=>mountTree($('.tree'),$('#replay'),showIllustration))
+  .catch(error=>{
+    showIllustration()
+    console.warn('Se muestra la versión ilustrada del árbol.',error)
+  })
+
 function show([title,text], label, imageIndex){
   $('#title').textContent = title
   $('#text').textContent = text
