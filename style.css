@@ -43,8 +43,21 @@ h2{font-size:clamp(44px,6vw,86px)}
 .photo-group{max-width:1080px;margin:clamp(34px,6vw,70px) auto 0}
 .photo-group + .photo-group{border-top:1px solid #193c2c30;padding-top:clamp(28px,5vw,56px)}
 .photo-group h3{font:italic 600 clamp(30px,4.3vw,52px)/1.05 var(--display);color:var(--red);margin:0 0 24px;text-wrap:balance}
-.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(10px,2vw,22px)}
-.album button{background:white;box-shadow:0 5px 16px #43351c20;padding:7px 7px 14px;min-width:0}
+.album{
+  --columns:4;
+  --photo-gap:clamp(10px,2vw,22px);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:var(--photo-gap);
+}
+.album button{
+  flex:0 0 calc((100% - (var(--columns) - 1) * var(--photo-gap)) / var(--columns));
+  background:white;
+  box-shadow:0 5px 16px #43351c20;
+  padding:7px 7px 14px;
+  min-width:0;
+}
 .album button:hover{transform:translateY(-4px)}
 .album img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e3e5da}
 #carta{background:var(--pine);color:var(--paper)}
@@ -62,6 +75,9 @@ dialog .primary{margin:auto}
 #photo-viewer img{display:block;max-width:100%;max-height:calc(90dvh - 64px);object-fit:contain;border-radius:6px}
 .photo-close{position:absolute;right:6px;top:4px;width:44px;height:44px;font-size:26px;border-radius:50%}
 .photo-close:hover{background:#e0e6da}
+@media(min-width:1100px){
+.album{--columns:6}
+}
 @media(max-width:760px){
 #arbol{grid-template-columns:1fr;text-align:center;gap:20px;padding:26px 5% 65px}
 h1{font-size:min(11.8vw,75px);margin:16px 0}
@@ -71,7 +87,7 @@ h1{font-size:min(11.8vw,75px);margin:16px 0}
 .display-tree{width:min(74vw,max(220px,35svh))}
 .next{bottom:22px}
 section{padding:70px 6%}
-.album{grid-template-columns:repeat(3,minmax(0,1fr))}
+.album{--columns:3}
 .album button{padding:4px 4px 8px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
