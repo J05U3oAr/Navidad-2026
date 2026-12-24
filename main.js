@@ -32,9 +32,13 @@ gifts.forEach((button,i)=>{
     show(regalos[i], '✦ Regalo '+(i+1)+' de '+gifts.length+' ✦')
   }
 })
-const photos = Object.values(import.meta.glob('./fotos/*.webp', {
+const photos = import.meta.glob(['./fotos/*.webp', '!./fotos/foto-07.webp'], {
   eager: true, query: '?url', import: 'default'
-}))
+})
+const albums = [
+  { container: $('#album-solo'), photoIds: [5, 11, 15, 16, 17, 18, 20, 21, 23, 24, 25, 26, 27] },
+  { container: $('#album-juntos'), photoIds: [1, 2, 3, 4, 6, 8, 9, 10, 12, 13, 14, 19, 22] }
+]
 const viewer = $('#photo-viewer')
 const enlargedPhoto = viewer.querySelector('img')
 viewer.querySelector('button').onclick = () => viewer.close()
@@ -42,21 +46,25 @@ viewer.addEventListener('click', event => {
   if(event.target === viewer) viewer.close()
 })
 
-photos.forEach((url, index) => {
-  const button = document.createElement('button')
-  const photo = document.createElement('img')
-  const label = 'Foto ' + (index + 1) + ' de ' + photos.length
-  button.type = 'button'
-  button.setAttribute('aria-label', 'Ampliar ' + label.toLowerCase())
-  photo.src = url
-  photo.alt = ''
-  photo.loading = 'lazy'
-  photo.decoding = 'async'
-  button.append(photo)
-  button.onclick = () => {
-    enlargedPhoto.src = url
-    enlargedPhoto.alt = label
-    viewer.showModal()
-  }
-  $('.album').append(button)
-})
+for(const {container, photoIds} of albums){
+  photoIds.forEach((id, index) => {
+    const file = 'foto-' + String(id).padStart(2, '0') + '.webp'
+    const url = photos['./fotos/' + file]
+    const button = document.createElement('button')
+    const photo = document.createElement('img')
+    const label = 'Foto ' + (index + 1) + ' de ' + photoIds.length
+    button.type = 'button'
+    button.setAttribute('aria-label', 'Ampliar ' + label.toLowerCase())
+    photo.src = url
+    photo.alt = ''
+    photo.loading = 'lazy'
+    photo.decoding = 'async'
+    button.append(photo)
+    button.onclick = () => {
+      enlargedPhoto.src = url
+      enlargedPhoto.alt = label
+      viewer.showModal()
+    }
+    container.append(button)
+  })
+}
