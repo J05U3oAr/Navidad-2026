@@ -1,5 +1,5 @@
 ﻿import './musica.js'
-import { regalos, momentos } from './cartas.js'
+import { regalos } from './cartas.js'
 import illustration from './arbol.png?url'
 
 const $ = selector => document.querySelector(selector)
@@ -18,12 +18,10 @@ import('./armado.js')
     console.warn('Se muestra la versión ilustrada del árbol.',error)
   })
 
-function show([title,text], label, imageIndex){
+function show([title,text], label){
   $('#title').textContent = title
   $('#text').textContent = text
   $('#label').textContent = label
-  $('#photo').hidden = imageIndex == null
-  if(imageIndex != null) $('#photo').style.backgroundPosition = imageIndex*50+'% center'
   modal.showModal()
 }
 $('#close').onclick = $('#done').onclick = () => modal.close()
@@ -34,11 +32,31 @@ gifts.forEach((button,i)=>{
     show(regalos[i], '✦ Regalo '+(i+1)+' de '+gifts.length+' ✦')
   }
 })
-momentos.forEach((entry,i)=>{
+const photos = Object.values(import.meta.glob('./fotos/*.webp', {
+  eager: true, query: '?url', import: 'default'
+}))
+const viewer = $('#photo-viewer')
+const enlargedPhoto = viewer.querySelector('img')
+viewer.querySelector('button').onclick = () => viewer.close()
+viewer.addEventListener('click', event => {
+  if(event.target === viewer) viewer.close()
+})
+
+photos.forEach((url, index) => {
   const button = document.createElement('button')
-  const photo = document.createElement('span')
-  photo.style.backgroundPosition = i*50+'% center'
-  button.append(photo,entry[0])
-  button.onclick = ()=>show(entry,'Momentos mágicos',i)
+  const photo = document.createElement('img')
+  const label = 'Foto ' + (index + 1) + ' de ' + photos.length
+  button.type = 'button'
+  button.setAttribute('aria-label', 'Ampliar ' + label.toLowerCase())
+  photo.src = url
+  photo.alt = ''
+  photo.loading = 'lazy'
+  photo.decoding = 'async'
+  button.append(photo)
+  button.onclick = () => {
+    enlargedPhoto.src = url
+    enlargedPhoto.alt = label
+    viewer.showModal()
+  }
   $('.album').append(button)
 })

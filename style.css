@@ -40,12 +40,10 @@ p{line-height:1.65;color:#46544a;text-wrap:pretty}
 .opened:after{content:'♥';background:var(--paper);color:var(--red);border-radius:50%;padding:5px 7px}
 .next{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap}
 h2{font-size:clamp(44px,6vw,86px)}
-.album{margin:70px auto 20px;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.album button{background:white;box-shadow:0 8px 26px #43351c20;padding:5% 5% 8%;font:italic 600 clamp(22px,2.2vw,32px) var(--display);transform:rotate(-3deg)}
-.album button:nth-child(2){transform:rotate(2deg)}
-.album button:hover{transform:translateY(-8px)}
-.album span,#photo{aspect-ratio:1;background:url(./momentos.png) no-repeat;background-size:301% auto;margin-bottom:7%}
-.album span{display:block}
+.album{margin:56px auto 20px;max-width:1080px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(10px,2vw,22px)}
+.album button{background:white;box-shadow:0 5px 16px #43351c20;padding:7px 7px 14px;min-width:0}
+.album button:hover{transform:translateY(-4px)}
+.album img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e3e5da}
 #carta{background:var(--pine);color:var(--paper)}
 #carta small,#carta em{color:#eac990}
 #carta p,#carta em,dialog p{max-width:630px;margin:24px auto;text-align:left;color:inherit;font:600 clamp(21px,2vw,28px)/1.45 var(--display)}
@@ -57,7 +55,10 @@ dialog h2{font-size:44px}
 dialog p{text-align:center;font-size:22px}
 dialog .primary{margin:auto}
 #close{position:absolute;right:12px;top:12px;font-size:26px}
-#photo{max-width:260px;margin:0 auto 24px}
+#photo-viewer{width:fit-content;max-width:94vw;padding:52px 12px 12px}
+#photo-viewer img{display:block;max-width:100%;max-height:calc(90dvh - 64px);object-fit:contain;border-radius:6px}
+.photo-close{position:absolute;right:6px;top:4px;width:44px;height:44px;font-size:26px;border-radius:50%}
+.photo-close:hover{background:#e0e6da}
 @media(max-width:760px){
 #arbol{grid-template-columns:1fr;text-align:center;gap:20px;padding:26px 5% 65px}
 h1{font-size:min(11.8vw,75px);margin:16px 0}
@@ -67,6 +68,7 @@ h1{font-size:min(11.8vw,75px);margin:16px 0}
 .display-tree{width:min(74vw,max(220px,35svh))}
 .next{bottom:22px}
 section{padding:70px 6%}
-.album{grid-template-columns:1fr;gap:40px;max-width:320px;margin-top:42px}
+.album{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px}
+.album button{padding:4px 4px 8px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

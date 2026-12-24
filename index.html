@@ -43,7 +43,11 @@
     <a href="#arbol">↑ &nbsp; Volver al árbol</a>
   </section>
 </main>
-<dialog aria-labelledby="title"><button id="close" aria-label="Cerrar">×</button><div id="photo" hidden></div><small id="label"></small><h2 id="title"></h2><p id="text"></p><button class="primary" id="done">Cerrar</button></dialog>
+<dialog aria-labelledby="title"><button id="close" aria-label="Cerrar">×</button><small id="label"></small><h2 id="title"></h2><p id="text"></p><button class="primary" id="done">Cerrar</button></dialog>
+<dialog id="photo-viewer" aria-label="Foto ampliada">
+  <button class="photo-close" aria-label="Cerrar foto" autofocus>×</button>
+  <img alt="">
+</dialog>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
