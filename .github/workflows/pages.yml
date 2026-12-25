@@ -39,3 +39,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node .github/check-pages.mjs
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.url }}
